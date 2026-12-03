@@ -543,7 +543,8 @@
     brush: ic('<path d="M20.5 3.5c-1.6.4-7.2 5.6-9.6 8.6l1.5 1.5c3-2.4 8.2-8 8.1-10.1z" fill="#ffd84d" stroke="#3b2b5a" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.2 12.8c-2.4-.2-4 1.4-4.2 3.4-.2 1.6-1.1 2.6-2.5 3 2.4 1.3 6.6 1 8-1.3.9-1.4.7-3.3-1.3-5.1z" fill="#2bb3a3" stroke="#3b2b5a" stroke-width="1.3" stroke-linejoin="round"/><circle cx="17" cy="18.5" r="2" fill="#ff4f8b"/><circle cx="20" cy="14" r="1.4" fill="#4cc3f5"/>'),
     pen: ic('<path d="M4 20l1.3-4.7L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.7 18.7z" fill="#ffd84d" stroke="#3b2b5a" stroke-width="1.4" stroke-linejoin="round"/><path d="M14.1 6.5l3.4 3.4" stroke="#3b2b5a" stroke-width="1.3"/><path d="M4 20l1.3-4.7 3.4 3.4z" fill="#ffd7b0" stroke="#3b2b5a" stroke-width="1.2" stroke-linejoin="round"/><path d="M4 20l.55-2 1.45 1.45z" fill="#3b2b5a"/>'),
     eraser: ic('<path d="M3.6 14.4l8-8a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L13 19H8.2z" fill="currentColor"/><path d="M8.2 19l-4.6-4.6 4.1-4.1 6.6 6.6L13 19z" fill="#fff" opacity=".55"/><path d="M13 19h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'),
-    close: ic('<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>')
+    close: ic('<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'),
+    color: ic('<rect x="3" y="3.5" width="18" height="17" rx="3.5" fill="#fff" stroke="#3b2b5a" stroke-width="1.4"/><circle cx="12" cy="11" r="4.4" fill="none" stroke="#3b2b5a" stroke-width="1.5"/><path d="M12 5.6l1.1 2.5 2.6.2-2.1 1.7.6 2.5L12 11.2 9.8 12.5l.6-2.5-2.1-1.7 2.6-.2z" fill="#ffd84d" stroke="#3b2b5a" stroke-width="1" stroke-linejoin="round"/><path d="M14.8 16.2l4.4 4.2 2-1.8-3.6-4.8z" fill="#ff8c42" stroke="#3b2b5a" stroke-width="1.2" stroke-linejoin="round"/><path d="M17.4 19.8l2.2 2.1" stroke="#3b2b5a" stroke-width="1.2" stroke-linecap="round"/>')
   };
 
   window.ART = A;

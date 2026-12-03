@@ -342,6 +342,99 @@
   @media (min-width:1000px){ .dsw{width:58px;height:58px} .dswatches{gap:10px} }
   @media (max-width:420px){ .tabs{gap:3px} .tab{min-width:0;padding:6px 2px 5px;font-size:11.5px} .tab .i{width:22px;height:22px} header{gap:4px} .gear{width:38px;height:38px;padding:7px} }
   @media (orientation:landscape) and (max-height:560px){ .drawView{flex-direction:row} .dbar{width:min(38vw,250px);justify-content:center} .dsw{width:40px;height:40px} .dtools .dbtn{min-width:54px;height:50px} }
+
+  /* ===== Color ===== */
+  :root{--tab-color:#ff8c42}
+  .tab[data-view=color].on{background:var(--tab-color);color:#fff}
+  .colorView{position:fixed;left:0;right:0;bottom:0;top:var(--hdrH,64px);z-index:30;display:none;flex-direction:column;gap:6px;padding:4px 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(160deg,#fff3e4,#ffe8f2 55%,#eaf4ff);min-height:0}
+  .colorView.open{display:flex}
+  .cshelf{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;min-height:0}
+  .cshelf-row{display:flex;gap:8px;align-items:stretch;min-width:0}
+  .cshelf-label{font-weight:900;font-size:13px;color:#3b2b5a;padding:0 4px;letter-spacing:.01em}
+  .cshelf-label .sub{font-weight:700;font-size:11px;color:#7a6a99;margin-left:6px}
+  .cthumbs{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;flex:1;min-width:0}
+  .cthumbs::-webkit-scrollbar{display:none}
+  .cthumb{position:relative;flex:0 0 auto;width:74px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 2px #eadfce,0 3px 0 rgba(59,43,90,.12);padding:6px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-weight:800;font-size:11px;color:#3b2b5a;cursor:pointer}
+  .cthumb-art{width:58px;height:58px;border-radius:10px;background:#fff;display:block}
+  .cthumb.on{box-shadow:0 0 0 3px #ff8c42,0 3px 0 rgba(59,43,90,.16);transform:translateY(-1px)}
+  .cthumb .ring{position:absolute;inset:auto;width:44px;height:44px;top:10px;left:50%;margin-left:-22px;transform:rotate(-90deg);pointer-events:none;opacity:0}
+  .cthumb .ring circle{fill:none;stroke:#ff4f8b;stroke-width:4;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:calc(119.4*(1 - var(--p,0)))}
+  .cthumb.holding .ring{opacity:1}
+  .cthumb.holding{transform:scale(.95)}
+  .cthumb.nudge{animation:dnudge .4s}
+  .cempty{flex:1;min-width:140px;align-self:center;font-size:12px;font-weight:700;color:#7a6a99;line-height:1.25;padding:0 6px}
+  .cstage{position:relative;flex:1 1 auto;min-height:0;border-radius:22px;background:#efe7dc;box-shadow:0 0 0 3px #e2d5c4,0 6px 0 rgba(59,43,90,.1);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .cpaper{position:relative;background:#fff;box-shadow:0 2px 10px rgba(59,43,90,.08);flex:0 0 auto}
+  #cPaint,#cOutline{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #cPaint{cursor:crosshair;z-index:1}
+  #cOutline{pointer-events:none;z-index:2}
+  .cpaper.fill-cursor #cPaint{cursor:cell}
+  .chint{position:absolute;left:50%;bottom:12px;transform:translate(-50%,20px);background:#3b2b5a;color:#fff;font-weight:900;font-size:16px;padding:8px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:5;text-align:center;max-width:90%}
+  .chint.show{opacity:.92;transform:translate(-50%,0)}
+  .cbar{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;touch-action:manipulation;min-height:0}
+  .cswatches{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .csw{width:50px;height:50px;border-radius:50%;border:4px solid #fff;background:var(--c);box-shadow:0 0 0 2px #d9cfe8,0 4px 0 rgba(59,43,90,.18);padding:0;cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+  .csw.eraser{padding:8px;color:#3b2b5a}
+  .csw.eraser svg{width:100%;height:100%;display:block}
+  .csw.on{transform:scale(1.18);box-shadow:0 0 0 4px #3b2b5a,0 5px 0 rgba(59,43,90,.25)}
+  .ctools{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+  .csizes{display:flex;gap:6px;background:#fff;border-radius:999px;padding:5px;box-shadow:0 3px 0 rgba(59,43,90,.12)}
+  .csz{width:48px;height:48px;border-radius:50%;border:0;background:#f4f0fa;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .csz span{display:block;border-radius:50%;background:var(--c,#3b2b5a)}
+  .csz.on{background:#fff;box-shadow:0 0 0 3px #3b2b5a}
+  .cbtn{position:relative;height:58px;min-width:72px;border:0;border-radius:18px;background:#fff;color:#3b2b5a;font:inherit;font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 10px;box-shadow:0 4px 0 rgba(59,43,90,.16);cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .cbtn svg{width:26px;height:26px}
+  .cbtn:disabled{opacity:.45}
+  .cbtn.save{background:#ffe9f2}
+  .cbtn.on{box-shadow:0 0 0 3px #ff8c42,0 4px 0 rgba(59,43,90,.16)}
+  .cbtn.load{background:#fff6e8;min-width:108px;flex-direction:row;gap:6px;font-size:13px;padding:6px 12px}
+  .cbtn.load svg{width:24px;height:24px;flex:none}
+  .cbtn.clear .ring{position:absolute;inset:auto;width:44px;height:44px;top:2px;left:50%;margin-left:-22px;transform:rotate(-90deg);pointer-events:none}
+  .cbtn.clear .ring circle{fill:none;stroke:#ff4f8b;stroke-width:4;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:calc(119.4*(1 - var(--p,0)))}
+  .cbtn.clear:not(.holding) .ring{opacity:0}
+  .cbtn.clear.holding{transform:scale(.95)}
+  .cbtn.nudge{animation:dnudge .4s}
+  .cload{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%}
+  .cparent{margin:0;font-size:11px;font-weight:700;color:#7a6a99;text-align:center;line-height:1.3;max-width:100%}
+  @media (max-width:560px){
+    .csw{width:38px;height:38px;border-width:3px} .cswatches{gap:5px}
+    .cbtn{min-width:54px;height:48px;font-size:12px} .csz{width:40px;height:40px}
+    .cthumb{width:62px} .cthumb-art{width:46px;height:46px}
+    .cparent{display:none} /* the shelf already says pictures stay on this device */
+  }
+  @media (max-width:560px) and (orientation:portrait){
+    .cshelf{flex-direction:row;align-items:flex-end;gap:8px}
+    .cshelf-row{flex-direction:column;min-width:0}
+    .cshelf-row:last-child{flex:1}
+    .cempty{min-width:0;font-size:11px}
+  }
+  @media (min-width:700px){ .csw{width:52px;height:52px} .cbtn{height:64px;min-width:84px;font-size:15px} .cbtn svg{width:32px;height:32px} .csz{width:56px;height:56px} }
+  @media (orientation:landscape) and (max-height:560px){
+    .colorView{flex-direction:row;gap:6px;padding:4px 8px 6px}
+    .cshelf{width:min(28vw,176px);flex:0 0 auto;order:0;min-height:0}
+    .cshelf-row{flex-direction:column;flex:1 1 0;min-height:0}
+    .cthumbs{flex-direction:column;overflow-x:hidden;overflow-y:auto;max-height:none;flex:1}
+    .cstage{flex:1 1 auto;order:1}
+    .cbar{width:min(40vw,260px);justify-content:flex-start;overflow-y:auto;order:2;gap:4px}
+    .csw{width:28px;height:28px;border-width:3px}
+    .csw.on{transform:scale(1.12)}
+    .cswatches{gap:4px}
+    .ctools{gap:5px}
+    .ctools .cbtn{min-width:46px;height:40px;font-size:11px}
+    .cbtn svg{width:20px;height:20px}
+    .csizes{padding:3px}
+    .csz{width:34px;height:34px}
+    .cload{flex-wrap:nowrap;gap:4px}
+    .cbtn.load{min-width:0;flex:1;width:auto;height:40px;font-size:11px;padding:4px 6px}
+    .cparent{display:none}
+    .cthumb{width:100%;padding:3px 2px 2px}
+    .cthumb-art{width:34px;height:34px}
+    .cshelf-label{font-size:11px;padding:0 2px}
+    .cempty{font-size:10px;min-width:0;padding:0 2px}
+    .cshelf-row:first-child{flex:1 1 auto}
+    .cshelf-row:last-child{flex:0 1 auto}
+  }
+
 </style>
 </head>
 <body class="deck-en">
@@ -354,6 +447,7 @@
     <button class="tab" data-view="match" role="tab"><span class="i" data-icon="cards"></span><span>Match</span></button>
     <button class="tab" data-view="write" role="tab"><span class="i" data-icon="pen"></span><span>Write</span></button>
     <button class="tab" data-view="draw" role="tab"><span class="i" data-icon="brush"></span><span>Draw</span></button>
+    <button class="tab" data-view="color" role="tab"><span class="i" data-icon="color"></span><span>Color</span></button>
   </nav>
   <button class="gear" id="gear" aria-label="Parent area (press and hold 3 seconds)">
     <svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/></svg><span class="i" data-icon="gear"></span>
@@ -407,6 +501,45 @@
       <button class="dbtn" id="dUndo" aria-label="Undo"></button>
       <button class="dbtn clear" id="dClear" aria-label="Hold to clear"></button>
       <button class="dbtn save" id="dSave" aria-label="Save picture"></button>
+    </div>
+  </div>
+</div>
+
+
+<div class="colorView" id="colorView" role="dialog" aria-label="Color">
+  <div class="cshelf">
+    <div class="cshelf-row">
+      <div class="cshelf-label">Pages</div>
+      <div class="cthumbs" id="cStarters" role="listbox" aria-label="Starter pages"></div>
+    </div>
+    <div class="cshelf-row">
+      <div class="cshelf-label">My pages<span class="sub">on this device</span></div>
+      <div class="cthumbs" id="cMine" role="listbox" aria-label="My pages"></div>
+    </div>
+  </div>
+  <div class="cstage" id="cStage">
+    <div class="cpaper" id="cPaper">
+      <canvas id="cPaint" aria-label="Colouring page"></canvas>
+      <canvas id="cOutline" aria-hidden="true"></canvas>
+    </div>
+    <div class="chint" id="cHint">Hold to clear</div>
+  </div>
+  <div class="cbar">
+    <div class="cswatches" id="cSwatches" role="group" aria-label="Colours"></div>
+    <div class="ctools">
+      <button class="cbtn tool" id="cBrush" aria-label="Brush" aria-pressed="true"></button>
+      <button class="cbtn tool" id="cBucket" aria-label="Fill"></button>
+      <div class="csizes" id="cSizes" role="group" aria-label="Brush size"></div>
+      <button class="cbtn" id="cUndo" aria-label="Undo"></button>
+      <button class="cbtn clear" id="cClear" aria-label="Hold to clear"></button>
+      <button class="cbtn save" id="cSave" aria-label="Save picture"></button>
+    </div>
+    <div class="cload">
+      <button class="cbtn load" id="cLoad" type="button">Load my picture</button>
+      <button class="cbtn load" id="cCamera" type="button">Take a photo</button>
+      <input type="file" id="cFile" accept="image/*" hidden>
+      <input type="file" id="cCamFile" accept="image/*" capture="environment" hidden>
+      <p class="cparent">Grown-ups: pictures you load stay on this device and appear under My pages. They are not uploaded. Hold a My page to remove it.</p>
     </div>
   </div>
 </div>
@@ -519,5 +652,6 @@
 <script src="kana-strokes.js"></script>
 <script src="app.js"></script>
 <script src="draw.js"></script>
+<script src="color.js"></script>
 </body>
 </html>

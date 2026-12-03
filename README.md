@@ -8,6 +8,7 @@ A free early-learning web app for little ones: tap the big card, hear the word, 
 - **Mine**: words a parent adds (hold the gear for 3 seconds)
 - **Match**: a gentle flip-the-cards memory game with big **Pictures / Letters / Animals** mode chips. Matched pairs swoosh away, a wrong pair gets a gentle "No, no, no!", and clearing the board brings a fanfare, confetti and "You did it!" (all sounds synthesized with the Web Audio API)
 - **Write**: trace letters (**ABC** / **abc**) and the 46 hiragana (**あいう**) with a finger or stylus in the correct stroke order. Numbered start dots, arrows and a "Show me" demo guide each stroke; a finished character gets confetti and "Great job!"
+- **Color**: colouring pages with a palette, chunky brushes, a fill bucket, Undo, hold-to-Clear and Save. Outlines always stay on top of the paint. Three simple starter shapes (sun, house, flower) are built in.
 
 After your child says the word, the app cheers and moves to the next card by itself. Finish a whole deck for a big "Good Job Theo!" (change the name in Settings).
 
@@ -24,3 +25,9 @@ Works best in Chrome or Edge. Allow the microphone when asked. Built-in words us
 ## Draw
 
 The Draw tab is a white page for finger or stylus drawing: 12 colours plus a white eraser, three brush sizes, Undo, Clear (hold the button for about a second) and Save (downloads a PNG). Tapping a colour says its name in English or Japanese, matching the current deck.
+
+## Color
+
+The Color tab is a colouring book: tap or drag to paint, or use the bucket to fill a region. The black outlines stay on top, so colour never covers the lines. Three plain starter pages (a sun, a house and a flower) are included.
+
+**Load my picture** and **Take a photo** (for grown-ups) turn a photo or a colouring page from this device into outline art and add it to the **My pages** shelf. Theo can tap a tile later to colour it. Pictures on that shelf stay on this device only — they are not uploaded and are not part of the app download. Hold a My page for about a second to remove it.
