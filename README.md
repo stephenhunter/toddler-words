@@ -1,7 +1,8 @@
 # Toddler Words
 
-A free early-learning web app for little ones: tap the big card, hear the word, say it back, and the next word appears.
+A free early-learning web app for little ones. A Home screen offers every activity as a big tappable box. Inside an activity, grown-ups hold the Home button for 3 seconds to return (a quick tap does nothing), so little fingers stay focused.
 
+- **Home**: a grid of every activity (ABC, あいう, 123, My Words, Match, Write, Draw, Color). The tab bar stays hidden while a game is open.
 - **ABC**: English letters A to Z with a picture for each
 - **あいう**: the 46 Japanese hiragana, each with a word and picture
 - **123**: numbers 1 to 20 in English and Japanese, with things to count (ten-frames for 11 to 20)
@@ -31,3 +32,9 @@ The Draw tab is a white page for finger or stylus drawing: 12 colours plus a whi
 The Color tab is a colouring book: tap or drag to paint, or use the bucket to fill a region. The black outlines stay on top, so colour never covers the lines. Three plain starter pages (a sun, a house and a flower) are included.
 
 **Load my picture** and **Take a photo** (for grown-ups) turn a photo or a colouring page from this device into outline art and add it to the **My pages** shelf. Theo can tap a tile later to colour it. Pictures on that shelf stay on this device only — they are not uploaded and are not part of the app download. Hold a My page for about a second to remove it.
+
+## Home
+
+The app opens on a Home screen of large, colourful boxes. Tapping a box opens that activity full-screen. The old tab bar is hidden so the child stays in one game.
+
+To leave an activity, a grown-up **holds the Home button for 3 seconds**. A ring fills while they hold; letting go early only gives a gentle nudge. Pictures on the Color tab's My pages shelf stay on this device as before.

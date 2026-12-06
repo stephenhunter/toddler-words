@@ -492,7 +492,8 @@ function T(en,ja){ return isJa()?ja:en; }
 
 function render(anim){
   var d=deck(), key=curKey();
-  document.body.className='deck-'+deckId;
+  ['deck-en','deck-ja','deck-num','deck-my'].forEach(function(c){ document.body.classList.remove(c); });
+  document.body.classList.add('deck-'+deckId);
   syncTabs();
   $('numToggle').classList.toggle('hidden', deckId!=='num');
   document.querySelectorAll('#numToggle button').forEach(function(b){ b.classList.toggle('on', b.dataset.nl===numLang); });
@@ -563,7 +564,7 @@ function celebrate(){
     if(my!==runId) return;
     go(1);
     if(!settings.autoNext) return;
-    var r=runId; advanceTimer=setTimeout(function(){ if(r===runId && !overlayOpen()) playRound(); }, 450);
+    var r=runId; advanceTimer=setTimeout(function(){ if(r===runId && !overlayOpen() && !atHome()) playRound(); }, 450);
   }, 1200);
 }
 // Finished the whole deck (ABC, あいう, 1–20 in either language, My Words): applause, confetti, "Good Job Theo!"
@@ -659,20 +660,69 @@ function renderModes(active){
     box.appendChild(b);
   });
 }
-function openMatch(){ runId++; stopAll(); closeDraw(true); closeColor(true); if($('writeView').classList.contains('open')) closeWrite(true); $('matchView').classList.add('open'); syncTabs(); showPicker(); }
+function openMatch(){ runId++; stopAll(); closeDraw(true); closeColor(true); if($('writeView').classList.contains('open')) closeWrite(true); leaveHome(); $('matchView').classList.add('open'); syncTabs(); setActivityTitle(); showPicker(); }
 function closeMatch(silent){ M.gen++; clearTimeout(M.timer); hush(); $('matchView').classList.remove('open'); $('mWin').classList.remove('show'); if(silent===true) syncTabs(); else render(true); }
 // v5: top bar holds the decks (ABC/あいう/123/Mine) and the views (Match/Write)
 function drawOpen(){ return !!(window.TWDraw && TWDraw.isOpen()); }
 function closeDraw(silent){ if(drawOpen()){ TWDraw.close(); hush(); if(!silent) render(true); else syncTabs(); } }
-function openDraw(){ runId++; stopAll(); if($('matchView').classList.contains('open')) closeMatch(true); if($('writeView').classList.contains('open')) closeWrite(true); closeColor(true); TWDraw.open(); syncTabs(); }
+function openDraw(){ runId++; stopAll(); if($('matchView').classList.contains('open')) closeMatch(true); if($('writeView').classList.contains('open')) closeWrite(true); closeColor(true); leaveHome(); TWDraw.open(); syncTabs(); setActivityTitle(); }
 function colorOpen(){ return !!(window.TWColor && TWColor.isOpen()); }
 function closeColor(silent){ if(colorOpen()){ TWColor.close(); hush(); if(!silent) render(true); else syncTabs(); } }
-function openColor(){ runId++; stopAll(); if($('matchView').classList.contains('open')) closeMatch(true); if($('writeView').classList.contains('open')) closeWrite(true); closeDraw(true); TWColor.open(); syncTabs(); }
+function openColor(){ runId++; stopAll(); if($('matchView').classList.contains('open')) closeMatch(true); if($('writeView').classList.contains('open')) closeWrite(true); closeDraw(true); leaveHome(); TWColor.open(); syncTabs(); setActivityTitle(); }
 function syncTabs(){ var v=$('matchView').classList.contains('open')?'match':($('writeView').classList.contains('open')?'write':(drawOpen()?'draw':(colorOpen()?'color':null)));
   document.querySelectorAll('.tab[data-deck]').forEach(function(b){ b.classList.toggle('on', !v && b.dataset.deck===deckId); });
   document.querySelectorAll('.tab[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); }); }
 function setHdr(){ var h=document.querySelector('header'); if(h) document.documentElement.style.setProperty('--hdrH', Math.round(h.getBoundingClientRect().height)+'px'); }
 window.addEventListener('resize', setHdr); setHdr();
+
+var ACTIVITY_TITLES={en:'ABC',ja:'あいう',num:'123',my:'My Words',match:'Match',write:'Write',draw:'Draw',color:'Color'};
+function atHome(){ return document.body.classList.contains('at-home'); }
+function setActivityTitle(){
+  var el=$('appTitle'); if(!el) return;
+  if(atHome()){ el.textContent='Toddler Words'; return; }
+  var v=$('matchView').classList.contains('open')?'match':($('writeView').classList.contains('open')?'write':(drawOpen()?'draw':(colorOpen()?'color':deckId)));
+  el.textContent=ACTIVITY_TITLES[v]||'Toddler Words';
+}
+function leaveHome(){
+  if(!atHome()){ setActivityTitle(); setHdr(); return; }
+  document.body.classList.remove('at-home');
+  document.body.classList.add('in-activity');
+  var hv=$('homeView'); if(hv) hv.classList.remove('open');
+  setActivityTitle(); setHdr();
+  requestAnimationFrame(setHdr);
+}
+function goHome(){
+  runId++; stopAll();
+  closeDraw(true); closeColor(true);
+  if($('matchView').classList.contains('open')) closeMatch(true);
+  if($('writeView').classList.contains('open')) closeWrite(true);
+  if($('doneView') && $('doneView').classList.contains('show')){ try{ closeDone(); }catch(e){} }
+  document.body.classList.add('at-home');
+  document.body.classList.remove('in-activity');
+  var hv=$('homeView'); if(hv) hv.classList.add('open');
+  setActivityTitle(); syncTabs(); setHdr();
+  requestAnimationFrame(setHdr);
+}
+function openActivity(btn){
+  ctx();
+  var view=btn.dataset.view, deck=btn.dataset.deck;
+  if(view){
+    leaveHome();
+    if(view==='draw'){ if(!drawOpen()) openDraw(); }
+    else if(view==='color'){ if(!colorOpen()) openColor(); }
+    else if(view==='match'){ if(!$('matchView').classList.contains('open')) openMatch(); }
+    else if(view==='write'){ if(!$('writeView').classList.contains('open')) openWrite(); }
+    setActivityTitle(); setHdr(); requestAnimationFrame(setHdr);
+    return;
+  }
+  if(deck){
+    var ov=$('matchView').classList.contains('open')||$('writeView').classList.contains('open')||drawOpen()||colorOpen();
+    if(ov){ closeDraw(true); closeColor(true); if($('matchView').classList.contains('open')) closeMatch(true); if($('writeView').classList.contains('open')) closeWrite(true); }
+    if(deckId!==deck){ runId++; stopAll(); deckId=deck; note(''); }
+    leaveHome();
+    render(true); setActivityTitle(); setHdr(); requestAnimationFrame(setHdr);
+  }
+}
 function showPicker(){
   M.gen++; clearTimeout(M.timer); hush();
   renderModes('pics');
@@ -791,7 +841,7 @@ function win(){
   M.timer=setTimeout(function(){ if(gen===M.gen) sayPhrase('yay'); }, 1300);
 }
 document.querySelectorAll('.tab[data-view]').forEach(function(b){ b.addEventListener('click', function(){ ctx(); var v=b.dataset.view; if(v==='draw'){ if(!drawOpen()) openDraw(); } else if(v==='color'){ if(!colorOpen()) openColor(); } else if(v==='match'){ if(!$('matchView').classList.contains('open')) openMatch(); } else if(v==='write'){ if(!$('writeView').classList.contains('open')) openWrite(); } }); });
-$('mHome').addEventListener('click', closeMatch);
+$('mHome').addEventListener('click', function(){ ctx(); goHome(); });
 $('mBack').addEventListener('click', showPicker);
 $('wAgain').addEventListener('click', function(){ ctx(); startMatch(M.deck); });
 $('wOther').addEventListener('click', showPicker);
@@ -803,13 +853,16 @@ el.card.addEventListener('animationend', function(e){ if(e.animationName==='tapb
 $('nextBtn').addEventListener('click', function(){ go(1); });
 $('prevBtn').addEventListener('click', function(){ go(-1); });
 $('goodBtn').addEventListener('click', function(){ if(deck().length){ ctx(); celebrate(); } });
-$('dAgain').addEventListener('click', function(){ ctx(); closeDone(); runId++; stopAll(); pos[curKey()]=0; render(true); var r=runId; setTimeout(function(){ if(r===runId && !overlayOpen()) playRound(); }, 450); });
+$('dAgain').addEventListener('click', function(){ ctx(); closeDone(); runId++; stopAll(); pos[curKey()]=0; render(true); var r=runId; setTimeout(function(){ if(r===runId && !overlayOpen() && !atHome()) playRound(); }, 450); });
 $('dClose').addEventListener('click', function(){ closeDone(); runId++; stopAll(); setStatus('', ''); });
 document.querySelectorAll('.tab[data-deck]').forEach(function(b){ b.addEventListener('click', function(){
+  if(atHome()){ openActivity(b); return; }
   var ov=$('matchView').classList.contains('open')||$('writeView').classList.contains('open')||drawOpen()||colorOpen();
   if(ov){ closeDraw(true); closeColor(true); if($('matchView').classList.contains('open')) closeMatch(true); if($('writeView').classList.contains('open')) closeWrite(true); }
   if(deckId===b.dataset.deck){ if(ov) render(true); return; } runId++; stopAll(); deckId=b.dataset.deck; note(''); render(true);
+  setActivityTitle();
 });});
+document.querySelectorAll('#homeGrid .htile').forEach(function(b){ b.addEventListener('click', function(){ openActivity(b); }); });
 document.querySelectorAll('#numToggle button').forEach(function(b){ b.addEventListener('click', function(){
   if(numLang===b.dataset.nl) return; runId++; stopAll(); numLang=b.dataset.nl; render(true);
 });});
@@ -817,7 +870,7 @@ document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passi
 document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
 var lastTouch=0; document.addEventListener('touchend', function(e){ var t=Date.now(); if(t-lastTouch<300 && !e.target.closest('input,select,textarea')) e.preventDefault(); lastTouch=t; }, {passive:false});
 document.addEventListener('contextmenu', function(e){ if(!e.target.closest('.modal')) e.preventDefault(); });
-document.addEventListener('keydown', function(e){ if(overlayOpen()) return;
+document.addEventListener('keydown', function(e){ if(overlayOpen()||atHome()) return;
   if(e.key===' '||e.key==='Enter'){ e.preventDefault(); playRound(); } else if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1); });
 
 /* ---------- parent gate: press & hold 3 s ---------- */
@@ -827,8 +880,37 @@ function holdEnd(){ if(holdT){ clearTimeout(holdT); holdT=null; } if(gear.classL
 gear.addEventListener('pointerdown', holdStart);
 ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ gear.addEventListener(ev, holdEnd); });
 gear.addEventListener('click', function(e){ e.preventDefault(); });
+
+/* Home: hold 3 s to leave an activity. A quick tap only nudges. */
+(function(){
+  var b=$('homeBtn'); if(!b) return;
+  var t=null, start=0, raf=0;
+  function hint(){ var h=$('homeHint'); if(!h) return; h.classList.add('show'); clearTimeout(h._t); h._t=setTimeout(function(){ h.classList.remove('show'); },1800); }
+  function stop(done){
+    clearTimeout(t); cancelAnimationFrame(raf); t=null;
+    b.classList.remove('holding'); b.style.setProperty('--p',0);
+    if(!done && performance.now()-start<3000){
+      b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge');
+      hint();
+    }
+  }
+  function tick(){ var p=Math.min(1,(performance.now()-start)/3000); b.style.setProperty('--p',p); if(p<1) raf=requestAnimationFrame(tick); }
+  function down(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    e.preventDefault();
+    if(atHome()) return;
+    start=performance.now(); b.classList.add('holding'); tick();
+    t=setTimeout(function(){ t=null; stop(true); goHome(); }, 3000);
+  }
+  b.addEventListener('pointerdown', down);
+  b.addEventListener('touchstart', function(e){ e.preventDefault(); }, {passive:false});
+  b.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ b.addEventListener(ev, function(){ if(t) stop(false); }); });
+  b.addEventListener('click', function(e){ e.preventDefault(); });
+  b.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+})();
 function openParent(pane){ runId++; stopAll(); $('modal').classList.add('open'); showPane(pane||'words'); renderList(); renderVoiceStatus(); }
-function closeParent(){ $('modal').classList.remove('open'); render(true); }
+function closeParent(){ $('modal').classList.remove('open'); if(!atHome()) render(true); }
 $('closeModal').addEventListener('click', closeParent);
 function showPane(p){ document.querySelectorAll('.stab').forEach(function(b){b.classList.toggle('on',b.dataset.pane===p);}); $('pane-words').classList.toggle('hidden',p!=='words'); $('pane-voice').classList.toggle('hidden',p!=='voice'); }
 document.querySelectorAll('.stab').forEach(function(b){ b.addEventListener('click', function(){ showPane(b.dataset.pane); }); });
@@ -1087,7 +1169,8 @@ function wFinish(){
 }
 function openWrite(){
   runId++; stopAll(); closeDraw(true); closeColor(true); if($('matchView').classList.contains('open')) closeMatch(true);
-  $('writeView').classList.add('open'); syncTabs(); wLayout(); wRender();
+  leaveHome();
+  $('writeView').classList.add('open'); syncTabs(); setActivityTitle(); wLayout(); wRender();
 }
 function closeWrite(silent){ W.gen++; clearTimeout(W.timer); wStopDemo(); W.trace=null; hush(); $('writeView').classList.remove('open'); if(!silent) render(true); else syncTabs(); }
 (function(){
@@ -1128,5 +1211,5 @@ window.TW = {allSpeech:allSpeech, clipFile:clipFile, loadClip:loadClip, matches:
   ANIMALS:ANIMALS, letterPool:letterPool, matchItems:matchItems, PHRASES:PHRASES, sayPhrase:sayPhrase, swoosh:swoosh, fanfare:fanfare, win:win, MATCH_MODES:MATCH_MODES,
   deckDone:deckDone, playRound:playRound, applause:applause, hear:hear, listen:listen, pos:pos, render:render, countSVG:countSVG, childName:childName, lastHear:null,
   W:W, wRender:wRender, openWrite:openWrite, closeWrite:closeWrite, wCheck:wCheck, wList:wList, syncTabs:syncTabs,
-  sayText:sayText, softPop:softPop, ctx:ctx, hush:hush, openDraw:openDraw, closeDraw:closeDraw, openColor:openColor, closeColor:closeColor, drawLang:function(){ return (deckId==='ja'||(deckId==='num'&&numLang==='ja'))?'ja':'en'; }};
+  sayText:sayText, softPop:softPop, ctx:ctx, hush:hush, openDraw:openDraw, closeDraw:closeDraw, openColor:openColor, closeColor:closeColor, goHome:goHome, atHome:atHome, openActivity:openActivity, drawLang:function(){ return (deckId==='ja'||(deckId==='num'&&numLang==='ja'))?'ja':'en'; }};
 })();
