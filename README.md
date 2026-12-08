@@ -8,7 +8,7 @@ A free early-learning web app for little ones. A Home screen offers every activi
 - **123**: numbers 1 to 20 in English and Japanese, with things to count (ten-frames for 11 to 20)
 - **Mine**: words a parent adds (hold the gear for 3 seconds)
 - **Match**: a gentle flip-the-cards memory game with big **Pictures / Letters / Animals** mode chips. Matched pairs swoosh away, a wrong pair gets a gentle "No, no, no!", and clearing the board brings a fanfare, confetti and "You did it!" (all sounds synthesized with the Web Audio API)
-- **Write**: trace letters (**ABC** / **abc**) and the 46 hiragana (**あいう**) with a finger or stylus in the correct stroke order. Numbered start dots, arrows and a "Show me" demo guide each stroke; a finished character gets confetti and "Great job!"
+- **Write**: trace letters (**ABC** / **abc**) and the 46 hiragana (**あいう**) with a finger or stylus in the correct stroke order. Numbered start dots, arrows and a "Show me" demo guide each stroke (a little race car follows the path and turns to face the way it is going); a finished character gets confetti and "Great job!"
 - **Color**: colouring pages with a palette, chunky brushes, a fill bucket, Undo, hold-to-Clear and Save. Outlines always stay on top of the paint. Three simple starter shapes (sun, house, flower) are built in.
 
 After your child says the word, the app cheers and moves to the next card by itself. Finish a whole deck for a big "Good Job Theo!" (change the name in Settings).

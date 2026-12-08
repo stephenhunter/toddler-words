@@ -1073,11 +1073,47 @@ function wMarks(){
 }
 function wPulse(){ var m=document.querySelector('#wSvg .w-mark.cur'); if(!m) return; m.classList.remove('pulse'); void m.getBoundingClientRect(); m.classList.add('pulse'); }
 function wSayChar(){ var ch=wChar(); return W.script==='kana' ? sayText(ch+'。','ja') : sayText(ch.toUpperCase()+'.','en'); }
-// Demo: animate strokes in order (all, or only stroke `only`), with a moving pen dot
+// Demo: animate strokes in order (all, or only stroke `only`), with a little race car following the path.
+// The car is drawn around its own centre, nose pointing +x, and is rotated to the direction of travel.
+function wMakeCar(parent){
+  var g=sv('g',{'class':'w-pen w-car','aria-hidden':'true'}, parent);
+  // spoiler
+  sv('path',{d:'M-6.6 -2.2 h1.5 v-1.6 h1.3 v2.6 h-2.8 z',fill:'#ffd21f',stroke:'#3b2b5a','stroke-width':'0.45','stroke-linejoin':'round'},g);
+  // body, nose to the right
+  sv('path',{d:'M-5.8 0.8 C -6.0 -1.6 -4.2 -2.6 -2.2 -2.5 L 0.6 -2.7 C 2.0 -4.2 4.2 -3.6 5.4 -2.0 L 6.6 -0.6 C 7.1 0.2 6.6 1.3 5.4 1.4 L -4.6 1.5 C -5.6 1.4 -5.9 1.2 -5.8 0.8 Z',
+    fill:'#ff3d4f',stroke:'#3b2b5a','stroke-width':'0.55','stroke-linejoin':'round'},g);
+  // yellow racing stripe
+  sv('path',{d:'M-5.2 0.15 H 6.1',fill:'none',stroke:'#ffd84d','stroke-width':'0.85','stroke-linecap':'round'},g);
+  // cockpit / windshield
+  sv('path',{d:'M0.4 -2.35 L 2.3 -3.55 C 3.4 -3.7 4.3 -3.0 4.5 -2.15 L 3.3 -1.35 L 0.7 -1.35 Z',
+    fill:'#bfe8ff',stroke:'#3b2b5a','stroke-width':'0.4','stroke-linejoin':'round'},g);
+  // number 1 on the door
+  var num=sv('text',{x:'-1.7',y:'0.55','text-anchor':'middle',fill:'#fff','font-size':'3.1','font-weight':'900','font-family':'system-ui,sans-serif'},g);
+  num.textContent='1';
+  // wheels
+  [[-3.15,1.85],[3.35,1.85]].forEach(function(w){
+    sv('circle',{cx:w[0],cy:w[1],r:1.65,fill:'#2a2140',stroke:'#3b2b5a','stroke-width':'0.35'},g);
+    sv('circle',{cx:w[0],cy:w[1],r:0.7,fill:'#fff4c8',stroke:'#3b2b5a','stroke-width':'0.25'},g);
+  });
+  // headlight
+  sv('circle',{cx:6.15,cy:-0.15,r:0.55,fill:'#fff7c2',stroke:'#3b2b5a','stroke-width':'0.25'},g);
+  return g;
+}
+function wCarHeading(s, L){
+  var ahead=wPtAt(s, Math.min(s.len, L+2.6)), behind=wPtAt(s, Math.max(0, L-2.6));
+  var dx=ahead.x-behind.x, dy=ahead.y-behind.y;
+  if(dx*dx+dy*dy < 0.04) return 0;
+  return Math.atan2(dy, dx)*180/Math.PI;
+}
+function wPlaceCar(car, s, L){
+  var q=wPtAt(s, L), ang=wCarHeading(s, L);
+  car.setAttribute('transform', 'translate('+q.x.toFixed(2)+' '+q.y.toFixed(2)+') rotate('+ang.toFixed(1)+')');
+  car.setAttribute('data-ang', ang.toFixed(1));
+}
 function wDemo(only){
   wStopDemo(); var g=W.gen, list=W.strokes.map(function(s,i){return i;}).filter(function(i){ return only==null ? i>=W.idx : i===only; });
   var D={cancel:false, raf:0, els:[]}; W.demo=D; $('writeView').classList.add('demoing');
-  var pen=sv('circle',{r:4.2,'class':'w-pen',cx:-20,cy:-20},W.layers.demo); D.els.push(pen);
+  var pen=wMakeCar(W.layers.demo); D.els.push(pen);
   var k=0;
   function next(){
     if(D.cancel || g!==W.gen) return;
@@ -1088,8 +1124,8 @@ function wDemo(only){
     var dur=380+s.len*10, t0=performance.now();
     (function step(now){
       if(D.cancel) return;
-      var f=Math.min(1,(now-t0)/dur), e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2, L=s.len*e, q=wPtAt(s,L);
-      p.setAttribute('stroke-dashoffset',(s.len-L).toFixed(2)); pen.setAttribute('cx',q.x); pen.setAttribute('cy',q.y);
+      var f=Math.min(1,(now-t0)/dur), e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2, L=s.len*e;
+      p.setAttribute('stroke-dashoffset',(s.len-L).toFixed(2)); wPlaceCar(pen, s, L);
       if(f<1) D.raf=requestAnimationFrame(step); else setTimeout(next, 260);
     })(t0);
   }
